@@ -1,0 +1,18 @@
+{
+    "web": {
+        "enable": true,
+        "address": ":8080"
+    },
+    "server": [
+        {
+            "entrance": "0.0.0.0:8981",
+            "export": [
+                {
+                    "name": "backend-http",
+                    "endpoint": "http://webgateway.services.sy-cloud.org",
+                    "health": "http://webgateway.services.sy-cloud.org/api/v1/user/test/test-ip"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+{
+    "web": {
+        "enable": true,
+        "address": ":8080"
+    },
+    "server": [
+        {
+            "entrance": "0.0.0.0:8981",
+            "export": [
+                {
+                    "name": "tcp-backend-1",
+                    "endpoint": "tcp://127.0.0.1:8989",
+                    "health": "http://127.0.0.1:8989/health"
+                },
+                {
+                    "name": "tcp-backend-2",
+                    "endpoint": "127.0.0.1:8990",
+                    "health": "http://127.0.0.1:8990/health"
+                }
+            ]
+        },
+        {
+            "entrance": "0.0.0.0:8982",
+            "export": [
+                {
+                    "name": "http-backend",
+                    "endpoint": "http://example.com",
+                    "health": "http://example.com/health"
+                }
+            ]
+        },
+        {
+            "entrance": "0.0.0.0:8983",
+            "export": [
+                {
+                    "name": "https-backend",
+                    "endpoint": "https://secure.example.com",
+                    "health": "https://secure.example.com/health"
+                }
+            ]
+        }
+    ]
+}
